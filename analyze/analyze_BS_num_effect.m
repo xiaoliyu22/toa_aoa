@@ -4,7 +4,7 @@ function RMSE_results = analyze_BS_num_effect(BS_num_range, fixed_radius, ...
 % 分析基站数量对RMSE的影响
 curnum =5;
 % 设置误差阈值
-error_threshold = 100;
+error_threshold = 200;
 RMSE_results = zeros(length(BS_num_range), curnum);
 target = zeros(1,2);targets = zeros(monte_carlo_times,2);
 
@@ -34,14 +34,14 @@ for i = 1:length(BS_num_range)
         %2 chan
         [~, errors2] = ...
             chan_position_2d(target(1:2), BS, fixed_params.clockskew_std, fixed_tdoa_std);
-        if errors2 > 200
-            fprintf('chan超出阈值: %.2f > 200\n', errors2);
+        if errors2 > error_threshold+200
+            fprintf('chan超出阈值: %.2f > 400\n', errors2);
             errors2 = NaN;
         end
 
         %3  SSA
         [~, ~, errors3, ~, ~, ~] = position_multarget(target, BS, 'BS1,BS2', ...
-            20, 20, fixed_params.dim, ...
+            10, 10, fixed_params.dim, ...
             fixed_angle_std, fixed_params.clockskew_std, fixed_tdoa_std,2);
         if errors3 > error_threshold
             fprintf('SSA超出阈值: %.2f > %.2f\n', errors3, error_threshold);
@@ -50,16 +50,16 @@ for i = 1:length(BS_num_range)
 
         %4  IPSO
         [~, ~, errors4, ~, ~, ~] = position_multarget(target, BS, 'BS1,BS2', ...
-            20, 20, fixed_params.dim, ...
+            10, 10, fixed_params.dim, ...
             fixed_angle_std, fixed_params.clockskew_std, fixed_tdoa_std,3);
-        if errors4 > error_threshold
+        if errors4 > 300
             fprintf('IPSO超出阈值: %.2f > %.2f\n', errors4, error_threshold);
             errors4 = NaN;
         end
 
         %5  IDOA
         [~, ~, errors5, ~, ~, ~] = position_multarget(target, BS, 'BS1,BS2', ...
-            20, 20, fixed_params.dim, ...
+            10, 10, fixed_params.dim, ...
             fixed_angle_std, fixed_params.clockskew_std, fixed_tdoa_std,4);
         if errors5 > error_threshold
             fprintf('IDOA超出阈值: %.2f > %.2f\n', errors5, error_threshold);

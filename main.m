@@ -6,7 +6,7 @@ addpath("analyze\");addpath("core\");
 % --- 0. 基本参数设置 ---
 
 
- monte_carlo_times = 1000;  % 蒙特卡洛实验次数
+ monte_carlo_times = 500;  % 蒙特卡洛实验次数
 
 BS_num = 4:1:9;  %基站数类
 
